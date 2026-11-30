@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comer Mejor · 7 días en grupo con Belu</title>
+<meta name="description" content="Programa grupal de 7 días por WhatsApp para organizarte, cambiar la harina blanca y los ultraprocesados, y mirar tu vínculo con la comida.">
+<meta property="og:title" content="Comer Mejor · 7 días en grupo">
+<meta property="og:description" content="Recetarios, menú semanal, lista de compras y 2 masterclass. Empieza el 6 de diciembre.">
+<meta name="theme-color" content="#efe7f7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ====== CAMBIÁ ACÁ TUS DATOS ====== */
+  /* (los datos están en el bloque CONFIG del script, al final) */
+
+  :root{
+    --bg:#faf6fc;
+    --lila:#cdb8e6;
+    --lila-suave:#efe7f7;
+    --lila-fuerte:#7d5aa6;
+    --rosa:#f3d9e1;
+    --rosa-viejo:#c48a9b;
+    --texto:#3d3147;
+    --texto-suave:#6f6379;
+    --blanco:#ffffff;
+    --wpp:#25a35a;
+    --radio:22px;
+    --sombra:0 10px 30px -14px rgba(90,60,120,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Nunito',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--texto);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:0 20px 120px}
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.15;color:var(--texto)}
+
+  /* HERO */
+  .hero{
+    background:linear-gradient(165deg,var(--lila-suave) 0%,var(--rosa) 100%);
+    border-radius:0 0 36px 36px;
+    padding:44px 24px 36px;
+    text-align:center;
+    margin:0 -20px 28px;
+    position:relative;overflow:hidden;
+  }
+  .hero::before,.hero::after{
+    content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.45);
+  }
+  .hero::before{width:180px;height:180px;top:-60px;right:-50px}
+  .hero::after{width:120px;height:120px;bottom:-40px;left:-30px}
+  .chip-top{
+    display:inline-block;background:var(--blanco);color:var(--lila-fuerte);
+    font-weight:800;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;
+    padding:7px 14px;border-radius:999px;position:relative;z-index:1;
+  }
+  .hero h1{font-size:2.6rem;margin:16px 0 10px;position:relative;z-index:1}
+  .hero p{color:var(--texto-suave);font-size:1.05rem;max-width:380px;margin:0 auto;position:relative;z-index:1}
+  .datos{
+    display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:22px;position:relative;z-index:1;
+  }
+  .dato{
+    background:rgba(255,255,255,.75);border-radius:14px;padding:8px 12px;font-size:.85rem;font-weight:700;
+  }
+
+  /* PASOS */
+  .progreso{
+    position:sticky;top:0;z-index:5;background:rgba(250,246,252,.92);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    padding:12px 0;margin-bottom:8px;
+  }
+  .barra{height:6px;background:var(--lila-suave);border-radius:99px;overflow:hidden}
+  .barra span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lila),var(--rosa-viejo));border-radius:99px;transition:width .4s ease}
+  .progreso small{display:block;text-align:center;margin-top:6px;color:var(--texto-suave);font-weight:700;font-size:.78rem}
+
+  section.paso{
+    background:var(--blanco);border-radius:var(--radio);box-shadow:var(--sombra);
+    padding:26px 22px;margin-bottom:18px;
+    opacity:.0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease;
+  }
+  section.paso.visible{opacity:1;transform:none}
+  .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:30px;height:30px;border-radius:50%;background:var(--lila-suave);color:var(--lila-fuerte);
+    font-weight:800;font-size:.9rem;margin-bottom:10px;
+  }
+  section.paso h2{font-size:1.5rem;margin-bottom:8px}
+  .sub{color:var(--texto-suave);margin-bottom:18px}
+
+  /* PASO 1: chips */
+  .opciones{display:flex;flex-direction:column;gap:10px}
+  .op{
+    text-align:left;border:2px solid var(--lila-suave);background:var(--blanco);
+    border-radius:16px;padding:13px 16px;font:inherit;font-weight:600;color:var(--texto);
+    cursor:pointer;transition:all .2s ease;display:flex;gap:10px;align-items:center;
+  }
+  .op .tick{
+    flex:0 0 22px;height:22px;border-radius:7px;border:2px solid var(--lila);display:flex;
+    align-items:center;justify-content:center;font-size:.8rem;color:transparent;transition:all .2s;
+  }
+  .op[aria-pressed="true"]{border-color:var(--lila);background:var(--lila-suave)}
+  .op[aria-pressed="true"] .tick{background:var(--lila-fuerte);border-color:var(--lila-fuerte);color:#fff}
+  .respuesta{
+    margin-top:16px;background:var(--rosa);border-radius:16px;padding:16px;
+    font-weight:600;display:none;animation:aparece .4s ease;
+  }
+  .respuesta.on{display:block}
+  @keyframes aparece{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* PASO 2: incluye */
+  .lista{display:flex;flex-direction:column;gap:10px}
+  .item{
+    border-radius:16px;background:var(--bg);overflow:hidden;
+  }
+  .item button{
+    width:100%;display:flex;align-items:center;gap:12px;background:none;border:0;
+    font:inherit;text-align:left;padding:14px 16px;cursor:pointer;color:var(--texto);
+  }
+  .ico{
+    flex:0 0 40px;height:40px;border-radius:12px;background:var(--lila-suave);
+    display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+  }
+  .item.regalo .ico{background:var(--rosa)}
+  .item b{display:block;font-weight:800}
+  .item .mini{font-size:.85rem;color:var(--texto-suave)}
+  .flecha{margin-left:auto;transition:transform .25s;color:var(--lila-fuerte);font-weight:800}
+  .item.abierto .flecha{transform:rotate(90deg)}
+  .detalle{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 16px 0 68px;font-size:.93rem;color:var(--texto-suave)}
+  .item.abierto .detalle{max-height:300px;padding-bottom:16px}
+  .detalle ul{padding-left:18px}
+  .detalle li{margin-bottom:4px}
+  .etiqueta{
+    display:inline-block;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;
+    background:var(--rosa-viejo);color:#fff;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle;
+  }
+
+  /* PASO 3: cómo funciona */
+  .linea{position:relative;padding-left:26px}
+  .linea::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--lila-suave)}
+  .hito{position:relative;margin-bottom:16px}
+  .hito::before{
+    content:"";position:absolute;left:-23px;top:6px;width:12px;height:12px;border-radius:50%;
+    background:var(--lila);border:3px solid var(--blanco);box-shadow:0 0 0 2px var(--lila);
+  }
+  .hito b{display:block}
+  .hito span{color:var(--texto-suave);font-size:.93rem}
+
+  /* PASO 4: preguntas */
+  details{border-bottom:1px solid var(--lila-suave);padding:14px 0}
+  details:last-child{border-bottom:0}
+  summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--lila-fuerte);font-weight:800;font-size:1.2rem;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{margin-top:8px;color:var(--texto-suave);font-size:.95rem}
+
+  /* PASO 5: anotarme */
+  .precio{
+    text-align:center;background:linear-gradient(165deg,var(--lila-suave),var(--rosa));
+    border-radius:18px;padding:20px;margin-bottom:18px;
+  }
+  .precio .antes{text-decoration:line-through;color:var(--texto-suave);font-weight:700}
+  .precio .ahora{font-family:'Fraunces',serif;font-size:2.4rem;font-weight:600;color:var(--texto)}
+  .precio small{display:block;color:var(--texto-suave);font-weight:700}
+  .pagos{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:16px}
+  .pago{
+    border:2px solid var(--lila-suave);border-radius:16px;padding:13px 16px;background:#fff;
+    font:inherit;font-weight:700;text-align:left;cursor:pointer;color:var(--texto);
+    display:flex;justify-content:space-between;align-items:center;transition:all .2s;
+  }
+  .pago span{font-weight:600;font-size:.85rem;color:var(--texto-suave)}
+  .pago[aria-pressed="true"]{border-color:var(--lila-fuerte);background:var(--lila-suave)}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+    border:0;border-radius:18px;padding:16px;font:inherit;font-weight:800;font-size:1.02rem;
+    cursor:pointer;text-decoration:none;transition:transform .15s ease,opacity .2s;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-wpp{background:var(--wpp);color:#fff;box-shadow:0 10px 24px -10px rgba(37,163,90,.7)}
+  .btn-sec{background:var(--lila-suave);color:var(--lila-fuerte);margin-top:10px}
+  .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+  .paypal-box{display:none;background:var(--lila-suave);border-radius:16px;padding:16px;margin-bottom:12px;font-size:.95rem}
+  .paypal-box.on{display:block;animation:aparece .3s ease}
+  .pp-mail{display:flex;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:10px 12px;margin:10px 0;font-weight:700;word-break:break-all}
+  .pp-mail span{flex:1}
+  .pp-mail button{border:0;background:var(--lila-fuerte);color:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-weight:800;font-size:.85rem;cursor:pointer}
+  .pp-chico{font-size:.85rem;color:var(--texto-suave)}
+  .video-app{display:none;margin-top:18px}
+  .video-app.on{display:block}
+  .video-marco{margin-top:8px;border-radius:18px;overflow:hidden;background:var(--lila-suave);aspect-ratio:9/16;max-height:560px;margin-left:auto;margin-right:auto;max-width:320px}
+  .video-marco video,.video-marco iframe{width:100%;height:100%;border:0;display:block;object-fit:cover}
+  .pago s{opacity:.7;margin-right:4px}
+  .pago b{color:var(--texto)}
+  .grupo-pago{font-weight:800;font-size:.85rem;color:var(--lila-fuerte);margin:6px 0 -2px}
+  .nota{font-size:.85rem;color:var(--texto-suave);text-align:center;margin-top:12px}
+
+  .siguiente{
+    margin-top:18px;background:none;border:0;font:inherit;font-weight:800;color:var(--lila-fuerte);
+    cursor:pointer;display:flex;align-items:center;gap:6px;
+  }
+
+  /* Belu */
+  .belu{
+    display:flex;gap:14px;align-items:center;background:var(--blanco);border-radius:var(--radio);
+    box-shadow:var(--sombra);padding:18px;margin-bottom:18px;
+  }
+  .avatar{
+    flex:0 0 58px;height:58px;border-radius:50%;
+    background:linear-gradient(135deg,var(--lila),var(--rosa-viejo));
+    display:flex;align-items:center;justify-content:center;color:#fff;
+    font-family:'Fraunces',serif;font-size:1.5rem;font-weight:600;
+  }
+  .belu p{font-size:.93rem;color:var(--texto-suave)}
+  .belu b{color:var(--texto)}
+
+  /* CTA flotante */
+  .flotante{
+    position:fixed;left:0;right:0;bottom:0;z-index:10;padding:12px 20px calc(12px + env(safe-area-inset-bottom));
+    background:linear-gradient(to top,var(--bg) 60%,rgba(250,246,252,0));
+    transform:translateY(110%);transition:transform .35s ease;
+  }
+  .flotante.on{transform:none}
+  .flotante a{max-width:480px;margin:0 auto;background:var(--lila-fuerte);color:#fff;box-shadow:var(--sombra)}
+
+  .quien{background:linear-gradient(165deg,var(--lila-suave),var(--rosa));border-radius:var(--radio);padding:28px 22px;margin-top:8px;text-align:center}
+  .quien .avatar{margin:0 auto 12px;width:64px;height:64px}
+  .quien h2{font-size:1.5rem;margin-bottom:12px}
+  .quien p{color:var(--texto);margin-bottom:10px;font-size:.98rem}
+  .quien p:last-child{margin-bottom:0;font-weight:700}
+  footer{text-align:center;color:var(--texto-suave);font-weight:700;margin-top:30px}
+  footer a{color:var(--lila-fuerte);text-decoration:none}
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    section.paso{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="chip-top">Programa grupal · 7 días</span>
+    <h1>Comer Mejor</h1>
+    <p>Para organizarte, cambiar la harina blanca y los ultraprocesados sin volverte loca, y mirar de cerca tu vínculo con la comida.</p>
+    <div class="datos">
+      <span class="dato">📅 Empieza el <span id="fechaInicio"></span></span>
+      <span class="dato">💬 Grupo de WhatsApp</span>
+      <span class="dato">✨ Cupos limitados</span>
+    </div>
+  </header>
+
+  <div class="progreso" aria-hidden="true">
+    <div class="barra"><span id="barra"></span></div>
+    <small id="progresoTxt">Paso 1 de 5</small>
+  </div>
+
+  <!-- PASO 1 -->
+  <section class="paso" id="p1" data-paso="1">
+    <div class="num">1</div>
+    <h2>¿Es para vos?</h2>
+    <p class="sub">Tocá lo que te pasa. Podés elegir más de una.</p>
+    <div class="opciones" id="opciones">
+      <button class="op" aria-pressed="false" data-r="org"><span class="tick">✓</span>No me puedo organizar con las comidas</button>
+      <button class="op" aria-pressed="false" data-r="empezar"><span class="tick">✓</span>No sé por dónde empezar</button>
+      <button class="op" aria-pressed="false" data-r="harina"><span class="tick">✓</span>No sé con qué sustituir la harina blanca</button>
+      <button class="op" aria-pressed="false" data-r="ultra"><span class="tick">✓</span>Quiero dejar los ultraprocesados y no sé cómo</button>
+      <button class="op" aria-pressed="false" data-r="cocinar"><span class="tick">✓</span>No sé cocinar o no tengo tiempo</button>
+      <button class="op" aria-pressed="false" data-r="vinculo"><span class="tick">✓</span>Siento que la comida me maneja a mí</button>
+    </div>
+    <div class="respuesta" id="respuesta"></div>
+    <button class="siguiente" data-ir="p2">Ver qué incluye →</button>
+  </section>
+
+  <!-- PASO 2 -->
+  <section class="paso" id="p2" data-paso="2">
+    <div class="num">2</div>
+    <h2>Todo lo que te llevás</h2>
+    <p class="sub">Tocá cada uno para ver el detalle.</p>
+    <div class="lista">
+      <div class="item">
+        <button><span class="ico">💬</span><span><b>7 días en grupo conmigo</b><span class="mini">Acompañamiento diario por WhatsApp</span></span><span class="flecha">›</span></button>
+        <div class="detalle">Cada día te llega la propuesta del día y estoy en el grupo para tus dudas. Compartís con otras personas que están en lo mismo que vos, y eso sostiene un montón.</div>
+      </div>
+      <div class="item">
+        <button><span class="ico">🥧</span><span><b>Recetario salado</b><span class="mini">Opciones sin harina blanca</span></span><span class="flecha">›</span></button>
+        <div class="detalle">Recetas fáciles para almuerzos y cenas, con harinas alternativas y mucha proteína y grasa buena para que quedes saciada.</div>
+      </div>
+      <div class="item">
+        <button><span class="ico">🍰</span><span><b>Recetario dulce</b><span class="mini">Para desayunos, meriendas y antojos</span></span><span class="flecha">›</span></button>
+        <div class="detalle">Budines, waffles, galletitas y más, sin azúcar refinada ni harina blanca. Para que lo dulce no sea un “prohibido”.</div>
+      </div>
+      <div class="item">
+        <button><span class="ico">📋</span><span><b>Menú semanal</b><span class="mini">Ya sabés qué comer cada día</span></span><span class="flecha">›</span></button>
+        <div class="detalle">Un menú de los 7 días pensado para la vida real: comidas simples, que se repiten y se pueden dejar prontas.</div>
+      </div>
+      <div class="item">
+        <button><span class="ico">🛒</span><span><b>Lista de compras</b><span class="mini">Vas al súper con todo resuelto</span></span><span class="flecha">›</span></button>
+        <div class="detalle">Organizada por secciones y alineada con el menú, para que no compres de más ni te falte nada a mitad de semana.</div>
+      </div>
+      <div class="item">
+        <button><span class="ico">🎥</span><span><b>Masterclass de inicio</b><span class="mini">Para qué y mentalidad</span></span><span class="flecha">›</span></button>
+        <div class="detalle">
+          <ul>
+            <li>Para qué querés comer mejor (tu “para qué” real)</li>
+            <li>La mentalidad que te sostiene cuando la semana se complica</li>
+            <li>Qué es comer mejor para mí: organización, sustituciones y vínculo con la comida</li>
+          </ul>
+        </div>
+      </div>
+      <div class="item">
+        <button><span class="ico">🌷</span><span><b>Masterclass de cierre</b><span class="mini">Integrar lo vivido</span></span><span class="flecha">›</span></button>
+        <div class="detalle">
+          <ul>
+            <li>Qué te pasó en estos 7 días y qué descubriste</li>
+            <li>Cómo seguir sola después del grupo</li>
+            <li>Tu próximo paso, a tu ritmo</li>
+          </ul>
+        </div>
+      </div>
+      <div class="item regalo">
+        <button><span class="ico">📓</span><span><b>Workbook de observación <span class="etiqueta">Al toque</span></b><span class="mini">Te llega apenas mandás el comprobante</span></span><span class="flecha">›</span></button>
+        <div class="detalle">Un cuaderno para ir observando tu vínculo con la comida: qué comés, cuándo, cómo te sentís. Lo empezás a usar antes de que arranque el grupo, así llegás con más claridad de dónde estás parada.</div>
+      </div>
+      <div class="item regalo">
+        <button><span class="ico">📱</span><span><b>App Comer Mejor <span class="etiqueta">Lanzamiento</span></b><span class="mini">Opcional · <span class="appPrecioTxt"></span></span></span><span class="flecha">›</span></button>
+        <div class="detalle">Tu planner semanal con menú, recetas y lista de compras en el celular. <span id="appDetalle"></span><br><br><b style="color:var(--rosa-viejo)">¿Estuviste en mi grupo de WhatsApp de este mes?</b> Entonces la app es gratis para vos 💜</div>
+      </div>
+      <div class="item regalo">
+        <button><span class="ico">💜</span><span><b>Descuento para el Detox <span class="etiqueta">Extra</span></b><span class="mini">Si querés seguir</span></span><span class="flecha">›</span></button>
+        <div class="detalle">Al terminar Comer Mejor, si te anotás al Detox en ese momento, tenés un precio especial solo para las personas del grupo.</div>
+      </div>
+    </div>
+    <div class="video-app" id="videoApp">
+      <p class="grupo-pago">📱 Mirá la app por dentro</p>
+      <div class="video-marco" id="videoMarco"></div>
+    </div>
+    <button class="siguiente" data-ir="p3">¿Cómo funciona? →</button>
+  </section>
+
+  <!-- PASO 3 -->
+  <section class="paso" id="p3" data-paso="3">
+    <div class="num">3</div>
+    <h2>Cómo funciona</h2>
+    <p class="sub">Simple, en tu celular y a tu ritmo.</p>
+    <div class="linea">
+      <div class="hito"><b>Te anotás y me mandás el comprobante</b><span>Por WhatsApp, desde el botón del final. Al toque te llega tu workbook de observación para empezar a mirar tu vínculo con la comida.</span></div>
+      <div class="hito"><b>El 4 de diciembre te sumo al grupo</b><span>Ese día recibís todo junto: recetarios, menú semanal, lista de compras y la información del programa.</span></div>
+      <div class="hito"><b>Arrancamos el <span class="fechaTxt"></span></b><span>Con la masterclass de inicio.</span></div>
+      <div class="hito"><b>7 días acompañada</b><span>Propuesta diaria, recetas y yo respondiendo en el grupo.</span></div>
+      <div class="hito"><b>Cerramos juntas</b><span>Masterclass de cierre para integrar lo vivido.</span></div>
+    </div>
+    <button class="siguiente" data-ir="p4">Preguntas frecuentes →</button>
+  </section>
+
+  <!-- PASO 4 -->
+  <section class="paso" id="p4" data-paso="4">
+    <div class="num">4</div>
+    <h2>Lo que más me preguntan</h2>
+    <details><summary>¿Es una dieta?</summary><p>No. No contamos calorías ni pasamos hambre. Es aprender a organizarte y a elegir mejor, sumando proteína y grasa buena para que te sientas saciada.</p></details>
+    <details><summary>¿Tengo que dejar todo de golpe?</summary><p>No. Es menos restrictivo que mi Detox: exploramos harinas alternativas y vamos cambiando la harina blanca y los ultraprocesados de a poco.</p></details>
+    <details><summary>No sé cocinar, ¿puedo?</summary><p>Sí, está pensado justamente para eso. Las recetas son simples y te enseño a dejar cosas prontas para la semana.</p></details>
+    <details><summary>Trabajo todo el día y como apurada</summary><p>Te entiendo. Si no podés cambiar el contexto, lo cambiamos con la mentalidad: comer en el auto o en el trabajo también puede ser un momento de conexión con la comida.</p></details>
+    <details><summary>¿Es solo para mujeres?</summary><p>No, es para cualquier persona que quiera comer mejor.</p></details>
+    <details><summary>¿Y si un día no puedo conectarme?</summary><p>Todo queda guardado en el grupo, así que lo ves cuando puedas.</p></details>
+    <details><summary>Vivo fuera de Uruguay, ¿puedo sumarme?</summary><p>¡Claro! Desde el exterior pagás por PayPal en dólares. Mercado Pago y BROU son solo para Uruguay.</p></details>
+    <details><summary>¿Cuándo me suman al grupo?</summary><p>Apenas me mandás el comprobante te llega el workbook de observación. El 4 de diciembre te sumo al grupo y ese día te llega todo el material. Arrancamos el <span class="fechaTxt"></span>.</p></details>
+    <button class="siguiente" data-ir="p5">Quiero anotarme →</button>
+  </section>
+
+
+  <!-- PASO 5 -->
+  <section class="paso" id="p5" data-paso="5">
+    <div class="num">5</div>
+    <h2>Anotate</h2>
+    <div class="precio">
+      <div class="antes" id="precioAntes"></div>
+      <div class="ahora" id="precioAhora"></div>
+      <small id="precioNota"></small>
+    </div>
+    <p class="sub">¿Sumás la app Comer Mejor?</p>
+    <div class="pagos" id="appOps">
+      <button class="pago" aria-pressed="false" data-app="no">Solo el programa <span id="appSolo"></span></button>
+      <button class="pago" aria-pressed="false" data-app="si">Programa + app <span id="appSuma"></span></button>
+      <button class="pago" aria-pressed="false" data-app="grupo">Estuve en el grupo de este mes <span>App gratis 💜</span></button>
+    </div>
+    <p class="sub">¿Cómo querés pagar?</p>
+    <div class="pagos" id="pagos">
+      <p class="grupo-pago">🇺🇾 Si estás en Uruguay</p>
+      <button class="pago" aria-pressed="false" data-m="Mercado Pago">Mercado Pago <span>Tarjeta o saldo</span></button>
+      <button class="pago" aria-pressed="false" data-m="BROU">BROU <span>Transferencia</span></button>
+      <p class="grupo-pago">🌎 Si estás en el exterior</p>
+      <button class="pago" aria-pressed="false" data-m="PayPal">PayPal <span>En dólares (USD)</span></button>
+    </div>
+    <div class="paypal-box" id="paypalBox">
+      <p>Enviá <b id="ppMonto"></b> por PayPal a este correo:</p>
+      <div class="pp-mail"><span id="ppMail"></span><button type="button" id="ppCopiar">Copiar</button></div>
+      <p class="pp-chico">En PayPal elegí "Enviar dinero" y pegá el correo. Después tocá el botón de abajo para mandarme el comprobante.</p>
+    </div>
+    <div class="paypal-box" id="brouBox">
+      <p>Transferí <b id="brouMonto"></b> a esta cuenta BROU:</p>
+      <div class="pp-mail"><span id="brouCuenta"></span><button type="button" id="brouCopiar">Copiar</button></div>
+      <p class="pp-chico">A nombre de <b id="brouNombre"></b>. Después tocá el botón de abajo para mandarme el comprobante.</p>
+    </div>
+    <a class="btn btn-wpp" id="btnDatos" aria-disabled="true" target="_blank" rel="noopener">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>
+      <span id="btnDatosTxt">Pedir los datos de pago</span>
+    </a>
+    <a class="btn btn-sec" id="btnComprobante" aria-disabled="true" target="_blank" rel="noopener">Ya pagué, envío el comprobante 💜</a>
+    <p class="nota">📓 Cuando me mandás el comprobante, te llega al toque tu <b>workbook de observación</b>.<br>📅 El <b>4 de diciembre</b> te sumo al grupo y te llega todo el material.</p>
+    <p class="nota" id="notaPago">Elegí si sumás la app y cómo pagar.</p>
+  </section>
+
+  <section class="quien">
+    <div class="avatar">B</div>
+    <h2>¿Quién te acompaña?</h2>
+    <p><b>Soy Belu, mamá de 2.</b> Me formé en salud humana y en terapias naturales.</p>
+    <p>Cuando empecé a alimentarme más saludable, el cambio no fue solo en el plato. Me sentí más presente, más clara y con más energía disponible: para estar con mis hijos y para enfocarme en mi proyecto.</p>
+    <p>Mi mirada no pasa por prohibir ni por compararte con nadie. Es un proceso, y cada persona tiene el suyo: organizarte, descubrir qué te hace bien y mirar tu vínculo con la comida, con cariño.</p>
+    <p>Eso es lo que quiero compartir con vos en Comer Mejor 💜</p>
+  </section>
+
+  <footer>
+    <p>Con amor, Belu</p>
+    <p><a id="ig" target="_blank" rel="noopener">@belulisss</a></p>
+  </footer>
+</div>
+
+<div class="flotante" id="flotante"><a class="btn" href="#p5">Quiero anotarme a Comer Mejor</a></div>
+
+<script>
+/* =========================================================
+   CONFIG — cambiá solo esto
+   ========================================================= */
+const CONFIG = {
+  whatsapp: "59891272045",        // tu número con 598 y sin el 0 (ej: 59899123456)
+  fechaInicio: "6 de diciembre",
+  // Precios de lanzamiento: valen hasta que termina el día de "finPromo" (hora de Uruguay)
+  finPromo: "2026-11-30",
+  programaPromo: "$1.000",
+  programaNormal: "$1.800",
+  appPromo: "$1.000",
+  appNormal: "$1.500",
+  precioNota: "Pago único · 7 días en grupo",
+  instagram: "belulisss",
+  paypalEmail: "belenlista21@gmail.com",
+  // Video de la app: nombre del archivo subido junto al index.html (ej: "app.mp4")
+  // o un link de YouTube. Si queda vacío, no se muestra.
+  videoApp: "app-comer-mejor.mp4",
+  brouCuenta: "001922143-00001",
+  brouNombre: "Victoria Lista",
+  // Recargo de Mercado Pago (en pesos) que se muestra al elegir esa opción; 0 = no mostrar
+  recargoMP: { solo: 115, conApp: 0 },
+  // Montos en dólares para PayPal (1 USD ≈ 40 UYU)
+  usd: { promo: { no: 25, si: 50, grupo: 25 }, normal: { no: 45, si: 80, grupo: 45 } },
+  // Links de Mercado Pago (pegá cada uno entre las comillas)
+  mp: {
+    promo:  { solo: "https://mpago.la/2d5i9om", conApp: "https://mpago.la/1PuWc2H" },   // $1.000 y $2.000
+    normal: { solo: "", conApp: "" }    // $1.800 y $3.300
+  }
+};
+/* ========================================================= */
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+$("#fechaInicio").textContent = CONFIG.fechaInicio;
+$$(".fechaTxt").forEach(e => e.textContent = CONFIG.fechaInicio);
+const corte = new Date(CONFIG.finPromo + "T23:59:59-03:00");
+const enPromo = new Date() <= corte;
+const precioPrograma = enPromo ? CONFIG.programaPromo : CONFIG.programaNormal;
+const precioApp = enPromo ? CONFIG.appPromo : CONFIG.appNormal;
+$("#precioAhora").textContent = precioPrograma + " UYU";
+if (enPromo) $("#precioAntes").textContent = CONFIG.programaNormal + " UYU";
+$("#precioNota").textContent = enPromo
+  ? "Precio de lanzamiento hasta hoy a las 23:59 · después sube a " + CONFIG.programaNormal
+  : CONFIG.precioNota;
+$$(".appPrecioTxt").forEach(e => e.textContent = enPromo ? precioApp + " hasta hoy (después " + CONFIG.appNormal + ")" : precioApp);
+$("#appDetalle").textContent = enPromo
+  ? "La podés sumar a " + precioApp + " si te anotás hoy; desde mañana sale " + CONFIG.appNormal + "."
+  : "La podés sumar por " + precioApp + ".";
+$("#appSuma").innerHTML = enPromo ? "<s>$2.500</s> <b>$2.000</b>" : "<b>$3.300</b>";
+$("#ig").href = "https://instagram.com/" + CONFIG.instagram;
+
+/* Paso 1: respuestas */
+const textos = {
+  org: "organizarte",
+  empezar: "saber por dónde empezar",
+  harina: "encontrar con qué reemplazar la harina blanca",
+  ultra: "ir dejando los ultraprocesados",
+  cocinar: "cocinar fácil y dejar cosas prontas",
+  vinculo: "mirar tu vínculo con la comida"
+};
+const elegidas = new Set();
+$$(".op").forEach(b => b.addEventListener("click", () => {
+  const on = b.getAttribute("aria-pressed") !== "true";
+  b.setAttribute("aria-pressed", on);
+  on ? elegidas.add(b.dataset.r) : elegidas.delete(b.dataset.r);
+  const r = $("#respuesta");
+  if (!elegidas.size) { r.classList.remove("on"); return; }
+  const partes = [...elegidas].map(k => textos[k]);
+  const frase = partes.length > 1
+    ? partes.slice(0, -1).join(", ") + " y " + partes.at(-1)
+    : partes[0];
+  r.innerHTML = "Entonces Comer Mejor es para vos 💜 En estos 7 días te acompaño a " + frase + ", con material concreto y en grupo.";
+  r.classList.add("on");
+}));
+
+/* Paso 2: acordeón */
+$$(".item > button").forEach(b => b.addEventListener("click", () => b.parentElement.classList.toggle("abierto")));
+
+/* Botones siguiente */
+$$(".siguiente").forEach(b => b.addEventListener("click", () => {
+  document.getElementById(b.dataset.ir).scrollIntoView({behavior:"smooth", block:"start"});
+}));
+
+/* Paso 5: pago + WhatsApp */
+if (CONFIG.videoApp) {
+  const v = CONFIG.videoApp, yt = v.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);
+  $("#videoMarco").innerHTML = yt
+    ? '<iframe src="https://www.youtube.com/embed/' + yt[1] + '" allowfullscreen loading="lazy" title="App Comer Mejor"></iframe>'
+    : '<video src="' + v + '" controls playsinline muted preload="metadata"></video>';
+  $("#videoApp").classList.add("on");
+}
+let medio = "", app = "";
+$("#ppMail").textContent = CONFIG.paypalEmail;
+$("#brouCuenta").textContent = CONFIG.brouCuenta;
+$("#brouNombre").textContent = CONFIG.brouNombre;
+$("#brouCopiar").addEventListener("click", () => {
+  try { navigator.clipboard.writeText(CONFIG.brouCuenta); $("#brouCopiar").textContent = "¡Copiado!"; } catch(e) {}
+});
+$("#ppCopiar").addEventListener("click", () => {
+  try { navigator.clipboard.writeText(CONFIG.paypalEmail); $("#ppCopiar").textContent = "¡Copiado!"; } catch(e) {}
+});
+$("#appSolo").innerHTML = enPromo ? "<s>" + CONFIG.programaNormal + "</s> <b>" + CONFIG.programaPromo + "</b>" : "<b>" + CONFIG.programaNormal + "</b>";
+const textoApp = {
+  no: "",
+  si: " Quiero sumar también la app Comer Mejor (" + precioApp + ").",
+  grupo: " Estuve en tu grupo de WhatsApp de este mes, así que me toca la app de regalo."
+};
+const wpp = txt => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(txt);
+function actualizar() {
+  if (!medio || !app) {
+    $("#notaPago").textContent = !app ? "Elegí si sumás la app y cómo pagar." : "Elegí un medio de pago para seguir.";
+    return;
+  }
+  const extra = elegidas.size ? " Lo que más me cuesta: " + [...elegidas].map(k => textos[k]).join(", ") + "." : "";
+  const etapa = enPromo ? "promo" : "normal";
+  const btn = $("#btnDatos");
+  const mpLink = CONFIG.mp[etapa][app === "si" ? "conApp" : "solo"];
+  $("#paypalBox").classList.toggle("on", medio === "PayPal");
+  $("#brouBox").classList.toggle("on", medio === "BROU");
+  const uyu = (enPromo ? 1000 : 1800) + (app === "si" ? (enPromo ? 1000 : 1500) : 0);
+  btn.style.display = "";
+  if (medio === "PayPal") {
+    const usd = CONFIG.usd[etapa][app];
+    $("#ppMonto").textContent = usd + " USD";
+    btn.style.display = "none";
+    $("#btnComprobante").href = wpp("¡Hola Belu! Me anoté a Comer Mejor y te envié " + usd + " USD por PayPal." + textoApp[app] + " Te mando el comprobante 💜");
+    $("#notaPago").textContent = "Cuando pagues, tocá el botón y adjuntá la captura del pago.";
+  } else if (medio === "BROU") {
+    $("#brouMonto").textContent = "$" + uyu.toLocaleString("es-UY") + " UYU";
+    btn.style.display = "none";
+    $("#btnComprobante").href = wpp("¡Hola Belu! Me anoté a Comer Mejor y te transferí por BROU." + textoApp[app] + " Te mando el comprobante 💜");
+    $("#notaPago").textContent = "Cuando transfieras, tocá el botón y adjuntá la captura.";
+  } else if (medio === "Mercado Pago" && mpLink) {
+    btn.href = mpLink;
+    $("#btnDatosTxt").textContent = "Pagar con Mercado Pago";
+    $("#btnComprobante").href = wpp("¡Hola Belu! Ya pagué Comer Mejor por Mercado Pago." + textoApp[app] + " Te mando el comprobante 💜");
+    const rec = CONFIG.recargoMP[app === "si" ? "conApp" : "solo"];
+    $("#notaPago").textContent = (rec ? "Mercado Pago suma un recargo de $" + rec + ". " : "") + "Después de pagar, tocá \"Ya pagué\" para mandarme el comprobante.";
+  } else {
+    btn.href = wpp("¡Hola Belu! Quiero anotarme a Comer Mejor 🌷" + textoApp[app] + " ¿Me pasás los datos para pagar por " + medio + "?" + extra);
+    $("#btnDatosTxt").textContent = "Pedir los datos de pago";
+    $("#btnComprobante").href = wpp("¡Hola Belu! Ya me anoté a Comer Mejor y pagué por " + medio + "." + textoApp[app] + " Te mando el comprobante 💜");
+    $("#notaPago").textContent = "Se abre tu WhatsApp con el mensaje listo para enviar.";
+  }
+  btn.setAttribute("aria-disabled", "false");
+  $("#btnComprobante").setAttribute("aria-disabled", "false");
+}
+$$("#appOps .pago").forEach(b => b.addEventListener("click", () => {
+  $$("#appOps .pago").forEach(x => x.setAttribute("aria-pressed", "false"));
+  b.setAttribute("aria-pressed", "true");
+  app = b.dataset.app;
+  actualizar();
+}));
+$$("#pagos .pago").forEach(b => b.addEventListener("click", () => {
+  $$("#pagos .pago").forEach(x => x.setAttribute("aria-pressed", "false"));
+  b.setAttribute("aria-pressed", "true");
+  medio = b.dataset.m;
+  actualizar();
+}));
+
+/* Animación + progreso */
+const pasos = $$("section.paso");
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) {
+    e.target.classList.add("visible");
+    const n = +e.target.dataset.paso;
+    $("#barra").style.width = (n / 5 * 100) + "%";
+    $("#progresoTxt").textContent = "Paso " + n + " de 5";
+  }
+}), {threshold: .25});
+pasos.forEach(p => io.observe(p));
+
+/* Botón flotante: aparece al bajar, se esconde en el paso 5 */
+const flot = $("#flotante");
+const io5 = new IntersectionObserver(([e]) => flot.classList.toggle("on", !e.isIntersecting && scrollY > 400));
+io5.observe($("#p5"));
+addEventListener("scroll", () => {
+  const p5 = $("#p5").getBoundingClientRect();
+  const visible5 = p5.top < innerHeight && p5.bottom > 0;
+  flot.classList.toggle("on", scrollY > 400 && !visible5);
+}, {passive:true});
+</script>
+</body>
+</html>
