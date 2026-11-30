@@ -386,7 +386,7 @@
     </div>
     <p class="sub">¿Sumás la app Comer Mejor?</p>
     <div class="pagos" id="appOps">
-      <button class="pago" aria-pressed="false" data-app="no">Solo el programa <span id="appSolo"></span></button>
+      <button class="pago" aria-pressed="true" data-app="no">Solo el programa <span id="appSolo"></span></button>
       <button class="pago" aria-pressed="false" data-app="si">Programa + app <span id="appSuma"></span></button>
       <button class="pago" aria-pressed="false" data-app="grupo">Estuve en el grupo de este mes <span>App gratis 💜</span></button>
     </div>
@@ -414,7 +414,7 @@
     </a>
     <a class="btn btn-sec" id="btnComprobante" aria-disabled="true" target="_blank" rel="noopener">Ya pagué, envío el comprobante 💜</a>
     <p class="nota">📓 Cuando me mandás el comprobante, te llega al toque tu <b>workbook de observación</b>.<br>📅 El <b>4 de diciembre</b> te sumo al grupo y te llega todo el material.</p>
-    <p class="nota" id="notaPago">Elegí si sumás la app y cómo pagar.</p>
+    <p class="nota" id="notaPago">👆 Elegí cómo querés pagar para activar los botones.</p>
   </section>
 
   <section class="quien">
@@ -528,7 +528,7 @@ if (CONFIG.videoApp) {
     : '<video src="' + v + '" controls playsinline muted preload="metadata"></video>';
   $("#videoApp").classList.add("on");
 }
-let medio = "", app = "";
+let medio = "", app = "no";
 $("#ppMail").textContent = CONFIG.paypalEmail;
 $("#brouCuenta").textContent = CONFIG.brouCuenta;
 $("#brouNombre").textContent = CONFIG.brouNombre;
@@ -547,7 +547,7 @@ const textoApp = {
 const wpp = txt => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(txt);
 function actualizar() {
   if (!medio || !app) {
-    $("#notaPago").textContent = !app ? "Elegí si sumás la app y cómo pagar." : "Elegí un medio de pago para seguir.";
+    $("#notaPago").textContent = "👆 Elegí cómo querés pagar para activar los botones.";
     return;
   }
   const extra = elegidas.size ? " Lo que más me cuesta: " + [...elegidas].map(k => textos[k]).join(", ") + "." : "";
